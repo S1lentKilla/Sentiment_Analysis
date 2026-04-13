@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transformer 情感分析仪表盘</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg-shape shape-a"></div>
+  <div class="bg-shape shape-b"></div>
+
+  <main class="page">
+    <section class="hero">
+      <p class="tag">Transformer Sentiment Studio</p>
+      <h1>文本情感分析可视化面板</h1>
+      <p class="sub">支持中文、English、日本語、한국어、Español 等多语言输入，实时查看负面/中性/正面的预测概率。</p>
+    </section>
+
+    <section class="panel">
+      <label for="textInput">待分析文本</label>
+      <textarea id="textInput" placeholder="例如：这款产品我很喜欢 / I love this product / Este producto me encanta"></textarea>
+
+      <div class="controls">
+        <label for="maxLen">最大长度</label>
+        <input id="maxLen" type="number" min="16" max="512" value="128" />
+        <button id="analyzeBtn">开始分析</button>
+      </div>
+
+      <p id="status" class="status">等待输入...</p>
+    </section>
+
+    <section class="result-grid">
+      <article class="result-card result-main">
+        <h2>预测结果</h2>
+        <p class="result-label" id="predictedLabel">-</p>
+        <p class="result-id">类别 ID: <span id="predictedId">-</span></p>
+        <div class="tag-row">
+          <p class="tag-chip model-source" id="modelSource">未分析</p>
+          <p class="tag-chip lang-source" id="languageSource">语言: -</p>
+        </div>
+      </article>
+
+      <article class="result-card">
+        <h3>类别概率</h3>
+        <div id="probabilityList" class="prob-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
